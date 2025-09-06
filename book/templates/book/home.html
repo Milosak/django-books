@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Manager</title>
+    <link rel="stylesheet" href="{% static 'book/style.css' %}">
+</head>
+<body>
+    <h1>Book Manager</h1>
+
+    <h2>Add a new book</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Add Book</button>
+    </form>
+
+    <h2>Book List</h2>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Published</th>
+            <th>ISBN</th>
+            <th>Description</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.published_date }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.description }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No books yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
